@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abimbola Olamilekan | Electrical & Electronics Engineering</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #26354d;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-subtle: rgba(56, 189, 248, 0.12);
+      --border: #334155;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+
+    a:hover {
+      opacity: 0.85;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .logo {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 5rem 0 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tag-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: var(--accent-subtle);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.65rem 1.25rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-header {
+      margin-bottom: 2.25rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.5rem;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Project Cards */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .card-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tech-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      background: var(--bg);
+      color: var(--text-muted);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .card-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Skills Matrix */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+
+    .skill-group h3 {
+      font-size: 0.95rem;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      margin-bottom: 0.75rem;
+    }
+
+    .skill-group ul {
+      list-style: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .skill-group li {
+      padding: 0.25rem 0;
+    }
+
+    /* Timeline / Experience */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .timeline-item {
+      padding-left: 1.25rem;
+      border-left: 2px solid var(--accent);
+    }
+
+    .timeline-item h3 {
+      font-size: 1.05rem;
+    }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-item p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 2.5rem 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 3.5rem 0 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">AO<span>.eng</span></a>
+        <ul class="nav-links">
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <span class="tag-badge">Electrical & Electronics Engineering</span>
+      <h1>Abimbola Olamilekan</h1>
+      <p>
+        Engineering student and technical problem-solver focused on power systems simulation, 
+        embedded metering hardware, industrial automation, and scientific computing in Python and MATLAB.
+      </p>
+      <div class="cta-group">
+        <a href="#projects" class="btn btn-primary">View Engineering Projects</a>
+        <a href="resume.pdf" class="btn btn-secondary" target="_blank">Download Resume (PDF)</a>
+        <a href="https://github.com/yourusername" class="btn btn-secondary" target="_blank">GitHub Profile</a>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section id="projects">
+      <div class="section-header">
+        <h2>Featured Engineering Projects</h2>
+        <p>Selected simulations, hardware designs, and computational models.</p>
+      </div>
+
+      <div class="project-grid">
+        <!-- Project 1 -->
+        <article class="card">
+          <div>
+            <div class="card-meta">POWER SYSTEMS & SIMULATION</div>
+            <h3>PV Microgrid & Fault Protection Model</h3>
+            <p>
+              Modeled a grid-tied photovoltaic array featuring a DC-DC boost converter, universal bridge inverter, 
+              and circuit breaker protection logic to evaluate transient fault-clearing behavior.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-pill">MATLAB</span>
+              <span class="tech-pill">Simulink</span>
+              <span class="tech-pill">Simscape Electrical</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/yourusername/pv-microgrid-sim" target="_blank">Repository &rarr;</a>
+            <a href="#" target="_blank">Waveform Report</a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="card">
+          <div>
+            <div class="card-meta">EMBEDDED HARDWARE & INSTRUMENTATION</div>
+            <h3>Smart Energy Meter Architecture & BOM</h3>
+            <p>
+              Designed a single-phase smart metering system with voltage/current sensing stages, 
+              microcontroller signal conditioning, and a complete component-level cost breakdown.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-pill">Circuit Design</span>
+              <span class="tech-pill">Sensors</span>
+              <span class="tech-pill">BOM Analysis</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/yourusername/smart-energy-meter" target="_blank">Design Docs &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="card">
+          <div>
+            <div class="card-meta">SCIENTIFIC COMPUTING</div>
+            <h3>Numerical Methods & Signal Analysis Suite</h3>
+            <p>
+              Developed Python scripts for solving partial differential equations, Laplace/Fourier transforms, 
+              and 3D surface triangulation visualizations for engineering systems.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">NumPy</span>
+              <span class="tech-pill">Matplotlib</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/yourusername/eng-numerical-methods" target="_blank">Notebooks &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills">
+      <div class="section-header">
+        <h2>Technical Skills</h2>
+        <p>Core tools, simulation environments, and domain competencies.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>// Simulation & Modeling</h3>
+          <ul>
+            <li>MATLAB & Simulink</li>
+            <li>Simscape Electrical</li>
+            <li>Power Electronics & Converters</li>
+            <li>Control Systems & Transfer Functions</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>// Programming & Data</h3>
+          <ul>
+            <li>Python (NumPy, Matplotlib, Seaborn)</li>
+            <li>Jupyter Notebook & Anaconda</li>
+            <li>Numerical & Fourier/Laplace Analysis</li>
+            <li>Git & GitHub Version Control</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>// Power & Infrastructure</h3>
+          <ul>
+            <li>Substation Switching & Safety Protocols</li>
+            <li>Protection & Circuit Breaker Logic</li>
+            <li>Data Center Power & Cooling Basics</li>
+            <li>Technical Documentation & Reporting</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Training -->
+    <section id="experience">
+      <div class="section-header">
+        <h2>Training & Technical Programs</h2>
+        <p>Practical engineering programs, workshops, and certifications.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>Datacenter Academy Skilling Bootcamp</h3>
+          <div class="timeline-date">2026</div>
+          <p>Focused on critical facility power distribution, uptime reliability, and data center operational infrastructure.</p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Student Work Experience Programme (SWEP)</h3>
+          <div class="timeline-date">2026</div>
+          <p>Hands-on workshop practice covering electrical wiring, mechanical fabrication, safety standards, and engineering team workflows.</p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Python for Generative AI & Scientific Workflows</h3>
+          <div class="timeline-date">2025</div>
+          <p>Applied Python scripting, automated data processing, and AI tooling to technical workflows.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-header">
+        <h2>Get in Touch</h2>
+        <p>Open to engineering internships, industrial attachments, and collaborative projects.</p>
+      </div>
+      <div class="cta-group">
+        <a href="mailto:your.email@example.com" class="btn btn-primary">Email Me</a>
+        <a href="https://linkedin.com/in/yourusername" class="btn btn-secondary" target="_blank">LinkedIn</a>
+        <a href="https://github.com/yourusername" class="btn btn-secondary" target="_blank">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Abimbola Olamilekan. Built with clean HTML/CSS and hosted on GitHub Pages.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
